@@ -1,0 +1,19 @@
+{
+  "debug": false,
+  "local_ip": "192.168.1.1", # 本机IP地址
+  "port": 5000,  # API端口
+  "controller_ip": "127.0.0.1", # 控制器IP
+  "controller_port": "5100",  # 控制器端口
+  "dns_records": {
+    "port": "53",
+    "doh_port": "8053",
+    "doh_path": "/dns-query",
+  },
+  "clickhouse": {
+    "host": "192.168.1.1",
+    "port": 9000,
+    "username": "dnsuser",
+    "password": "dnspass123",
+    "database": "dnslog"
+  }
+}

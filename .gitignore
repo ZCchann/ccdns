@@ -1,0 +1,14 @@
+/test
+/tmp
+/logs
+/conf/config.json
+/conf/credentials.json
+/conf/rules
+/bin
+/vendor
+/file
+/conf/*.txt
+
+
+.idea/
+.vscode/

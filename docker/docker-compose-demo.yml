@@ -1,0 +1,32 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "3"
+
+services:
+  dns-resolver:
+    image: ccdns:2.1.11
+    container_name: ccdns-resolver
+    restart: unless-stopped
+    ports:
+      - "5000:5000/tcp"
+      - "53:53/udp"
+      - "53:53/tcp"
+      - "8053:8053/tcp"
+    volumes:
+      - /data/dns-docker/dns-resolver/conf:/app/conf
+
+  node-exporter:
+    image: prom/node-exporter:master
+    container_name: node-exporter
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    volumes:
+      - /:/host:ro,rslave
+      - /data/dns-docker/node-exporter/textfile:/textfile:ro
+    command:
+      - --path.rootfs=/host
+      - --collector.textfile
+      - --collector.textfile.directory=/textfile
