@@ -6,7 +6,7 @@ x-logging: &default-logging
 
 services:
   dns-resolver:
-    image: ccdns:2.1.11
+    image: zcchann/ccnds:2.1.11
     container_name: ccdns-resolver
     restart: unless-stopped
     ports:

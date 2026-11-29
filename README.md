@@ -79,7 +79,7 @@ x-logging: &default-logging
 
 services:
   dns-resolver:
-    image: ccdns:2.1.11
+    image: zcchann/ccnds:2.1.11
     container_name: ccdns-resolver
     restart: unless-stopped
     ports:
@@ -115,3 +115,4 @@ docker compose up -d
 
 - 📚[解析器API](./docs/api.md)
 - [不严谨的测试报告](docs/压测.md)
+- [docker镜像链接](https://hub.docker.com/r/zcchann/ccnds)
