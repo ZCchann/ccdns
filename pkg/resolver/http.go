@@ -7,8 +7,8 @@ import (
 	"time"
 )
 
-func Heartbeat(controllerIP, controllerPort string) error {
-	url := fmt.Sprintf("http://%s:%s/api/resolver/ping", controllerIP, controllerPort)
+func Heartbeat(controllerIP string, controllerPort int) error {
+	url := fmt.Sprintf("http://%s:%d/api/resolver/ping", controllerIP, controllerPort)
 	v := version.Get()
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {

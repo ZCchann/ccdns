@@ -16,7 +16,7 @@ type (
 		LocalIP        string     `json:"local_ip"         desc:"本机IP"`
 		Port           int        `json:"port"             desc:"对外端口"`
 		ControllerIP   string     `json:"controller_ip"    desc:"控制端IP"`
-		ControllerPort string     `json:"controller_port"    desc:"控制端端口"`
+		ControllerPort int        `json:"controller_port"    desc:"控制端端口"`
 		DNS            Dns        `json:"dns_records"      desc:"DNS配置"`
 		Clickhouse     clickhouse `json:"clickhouse"       desc:"clickhouse配置"`
 	}

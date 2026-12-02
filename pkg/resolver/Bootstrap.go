@@ -14,7 +14,7 @@ import (
 
 // BootstrapIfNeeded 解析器启动时调用。
 // controllerAddr 从本地 config 读取
-func BootstrapIfNeeded(controllerAddr, controllerPort string) (*Credentials, error) {
+func BootstrapIfNeeded(controllerAddr string, controllerPort int) (*Credentials, error) {
 	// 1. 本地已有 credentials，直接返回
 	creds, err := loadCredentials()
 	if err == nil {
@@ -41,8 +41,8 @@ func BootstrapIfNeeded(controllerAddr, controllerPort string) (*Credentials, err
 	return creds, nil
 }
 
-func requestBootstrap(controllerAddr, controllerPort string) (*Credentials, error) {
-	url := fmt.Sprintf("http://%s:%s/api/resolver/bootstrap", controllerAddr, controllerPort)
+func requestBootstrap(controllerAddr string, controllerPort int) (*Credentials, error) {
+	url := fmt.Sprintf("http://%s:%d/api/resolver/bootstrap", controllerAddr, controllerPort)
 
 	ctx, cancel := context.WithTimeout(
 		context.Background(),
